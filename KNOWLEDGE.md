@@ -294,3 +294,4 @@ CV-ссылка временно скрыта: блоки `<!-- CV-LINK-HIDDEN .
 - Twilight Land: первый пункт про списки поисковых предметов, проверку, работу с художниками, интеграцию и предефайны.
 - Позже: убраны пункты "Assembled new level packs..." у Rome и Sherlock, ряд Rome снова обычной высоты (сдвиг +40 откатан: height:1725, страница 10405px). "Built 400+ levels" стоит последним пунктом у Rome и Spooky Suites; Twilight: "Worked on HOG scenes: item lists, artist references, art review, integration, predefines".
 - В блоке Golden Prairies/Kosmos добавлена вторая строка "(iOS, Android)" под "Built 1,400+ levels..."; всё от top>=2755 сдвинуто на +32, большая карточка height:3272, страница 10437px (G5-карточка 1725, плашка Golden Prairies 2555).
+- Уточнение владельца: Jewels of Rome — 500+ уровней, Spooky Suites — 300+ (заменяет прежние 400+).
