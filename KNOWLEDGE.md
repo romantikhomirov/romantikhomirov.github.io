@@ -272,3 +272,25 @@ Skills & languages (английский fluent, G5 proprietary engines, Jira).
 CV-ссылка временно скрыта: блоки `<!-- CV-LINK-HIDDEN ... -->` в шапке и футере
 (index.htm). Чтобы вернуть — удалить строки `<!-- CV-LINK-HIDDEN ...` и `-->`.
 Файл `Roman_Tikhomirov_Level_Designer_CV.pdf` остаётся в репозитории.
+
+### G5: проекты строками (новая раскладка)
+
+- Jewels of Rome и Sherlock — строки по одной: обложка `.g5item` (`left:70`,
+  `top:1010` / `1294`) + справа (`left:300`) название (`xr_s0`, `top+51`),
+  строка рейтинга/уровней (`xr_s4`, `top+92`) и список задач (`xr_s2`,
+  `top+135`, шаг 38.13px). Шаг между строками 284px.
+- Rome, Sherlock, Spooky Suites, Twilight Land — строки (top 1010, 1294, 1578, 1862). Остальные 5 игр — полоска в ряд (`top:2146`) и текст
+  "and other projects". Чтобы расписать игру подробно — перенести её в строку
+  (по образцу Rome), освободившееся место сетки перераскладить.
+- Синяя карточка G5 `height:1725`, плашка Golden Prairies `top:2555`,
+  общая высота страницы `10405px`.
+- Тексты строк: 400+ уровней только у Jewels of Rome; у Sherlock число
+  уровней не указано (нет данных).
+
+### Обновление: правки G5-блока (ноябрь 2026)
+- Возвращена карточка Emperor of Mahjong (5 карточек полоски: left 70/290/510/730/950, top 2236).
+- Над полоской подпись "Various technical work on other projects:" (top 2216); текст "and other projects" удалён.
+- Rome/Sherlock: первый пункт "Assembled new level packs from existing levels"; у Rome последний пункт "Built 400+ levels" (строка рейтинга без 400+). Ряд Rome стал выше на 40px: всё от top>=1294 сдвинуто на +40.
+- Twilight Land: первый пункт про списки поисковых предметов, проверку, работу с художниками, интеграцию и предефайны.
+- Позже: убраны пункты "Assembled new level packs..." у Rome и Sherlock, ряд Rome снова обычной высоты (сдвиг +40 откатан: height:1725, страница 10405px). "Built 400+ levels" стоит последним пунктом у Rome и Spooky Suites; Twilight: "Worked on HOG scenes: item lists, artist references, art review, integration, predefines".
+- В блоке Golden Prairies/Kosmos добавлена вторая строка "(iOS, Android)" под "Built 1,400+ levels..."; всё от top>=2755 сдвинуто на +32, большая карточка height:3272, страница 10437px (G5-карточка 1725, плашка Golden Prairies 2555).
