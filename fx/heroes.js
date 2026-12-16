@@ -93,17 +93,17 @@
 
   var HEROES = [
     { name: 'Rome', wrong: 'Not my color, citizen!', sit: 'Ave, this seat is mine!', col: '#e53935', bye: 'Vale, friends!', dy: 10, dx: -5, key: 'jewels-of-rome', draw: rome,
-      lines: ['Ave!', 'Veni, vidi, vici!', 'All roads lead to Rome', 'SPQR!', 'I\'m a red gem, not a tomato', 'Rome wasn\'t built in one move', 'Hail, citizens!', 'Emperors love a good combo', 'Salve, traveler!', 'Keep calm and match on'],
+      lines: ['Ave!', 'Veni, vidi, vici!', 'All roads lead to Rome', 'Senate approved this move!', 'I\'m a red gem, not a tomato', 'Rome wasn\'t built in one move', 'Hail, citizens!', 'Emperors love a good combo', 'Salve, traveler!', 'Keep calm and match on'],
       free: ['Libertas!', 'Veni, vidi, escapi!', 'Ave, freedom!'] },
-    { name: 'Sherlock', wrong: 'Hmm, wrong clue. Not my slot!', sit: 'Elementary, I found my seat!', col: '#3a8ee8', bye: 'Until the next case!', key: 'sherlock-hidden', draw: sherlock,
-      lines: ['Elementary!', 'The game is afoot!', 'I see a clue!', 'Curious... very curious', 'Come, Watson!', 'Blue gem, red scarf, great style', 'I never forget a footprint', 'Tea and a clue, please!', 'Nothing escapes my magnifying glass', 'Every detail tells a story'],
-      free: ['Case closed: I\'m free!', 'Escape plan: elementary!', 'Back to the case!'] },
+    { name: 'Sherlock', wrong: 'Not my case, I mean slot!', sit: 'Elementary, I found my seat!', col: '#3a8ee8', bye: 'Until the next case!', key: 'sherlock-hidden', draw: sherlock,
+      lines: ['Elementary!', 'The game is afoot!', 'I see a clue!', 'Curious... very curious', 'Come, Watson!', 'Blue gem, red scarf, great style', 'Footprints don\'t lie!', 'Tea and a clue, please!', 'Nothing escapes my magnifying glass', 'Every detail tells a story'],
+      free: ['Case closed: I\'m free!', 'Escape? Elementary!', 'Back to the case!'] },
     { name: 'Spooky', wrong: 'Boo! That one\'s not mine!', sit: 'Ahh, such a cozy spot!', col: '#ffb52e', bye: 'Boo-bye!', dy: 10, dx: -5, key: 'spooky-suites', draw: spooky,
-      lines: ['Boo!', 'Who turned off the lights?', 'Trick or treat!', 'Any snacks in this suite?', 'Welcome to my haunted suite!', 'Is this room haunted? Yes, by me', 'Scary? Me? I\'m fluffy', 'Cozy nights are the best nights', 'Did somebody say party?', 'Happy haunting!'],
+      lines: ['Boo!', 'Is it nap time yet?', 'Trick or treat!', 'Any snacks in this suite?', 'Welcome to my haunted suite!', 'Is this room haunted? Yes, by me', 'Scary? Me? I\'m fluffy', 'Cozy nights are the best nights', 'Did somebody say party?', 'Happy haunting!'],
       free: ['Free at last! Rawr!', 'Boo! I\'m out!'] },
     { name: 'Twilight', wrong: 'Gee, that\'s not my color!', sit: 'Swell, a seat with a view!', col: '#2fc46a', bye: 'Toodle-oo!', dy: 10, dx: -5, key: 'twilight-land', draw: twilight,
-      lines: ['Swell!', 'Gee whiz!', 'Oh, how delightful!', 'Watch out for the purple mist', 'Hat on, mystery on', 'Is my hat on straight?', 'A mystery in every move', 'I never go out without my hat', 'Twilight is my favorite time of day', 'Purple skies, my favorite!'],
-      free: ['What a marvelous escape!', 'Back in style!'] }
+      lines: ['Swell!', 'Gee whiz!', 'Oh, how delightful!', 'Watch out for the purple mist', 'Hats off to a good mystery!', 'Is my hat on straight?', 'What a mysterious move!', 'I never go out without my hat', 'Twilight is my favorite time of day', 'Purple skies make me smile!'],
+      free: ['What a marvelous escape!', 'A hat-tip to freedom!'] }
   ];
 
   function svgOf(h, inner) {
