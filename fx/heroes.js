@@ -99,7 +99,7 @@
       lines: ['Elementary!', 'The game is afoot!', 'I see a clue!', 'Curious... very curious', 'Come, Watson!', 'Blue gem, red scarf, great style', 'I never forget a footprint', 'Tea and a clue, please!', 'Nothing escapes my magnifying glass', 'Every detail tells a story'],
       free: ['Case closed: I\'m free!', 'Escape plan: elementary!', 'Back to the case!'] },
     { name: 'Spooky', wrong: 'Boo! That one\'s not mine!', sit: 'Ahh, such a cozy spot!', col: '#ffb52e', bye: 'Boo-bye!', dy: 10, dx: -5, key: 'spooky-suites', draw: spooky,
-      lines: ['Boo!', 'Who turned off the lights?', 'Trick or treat!', 'Any snacks in this suite?', 'Welcome to my haunted suite!', 'Is this room haunted? Yes, by me', 'Scary? Me? I\'m fluffy', 'Cozy nights are the best nights', 'Monsters need hugs too', 'Happy haunting!'],
+      lines: ['Boo!', 'Who turned off the lights?', 'Trick or treat!', 'Any snacks in this suite?', 'Welcome to my haunted suite!', 'Is this room haunted? Yes, by me', 'Scary? Me? I\'m fluffy', 'Cozy nights are the best nights', 'Did somebody say party?', 'Happy haunting!'],
       free: ['Free at last! Rawr!', 'Boo! I\'m out!'] },
     { name: 'Twilight', wrong: 'Gee, that\'s not my color!', sit: 'Swell, a seat with a view!', col: '#2fc46a', bye: 'Toodle-oo!', dy: 10, dx: -5, key: 'twilight-land', draw: twilight,
       lines: ['Swell!', 'Gee whiz!', 'Oh, how delightful!', 'Watch out for the purple mist', 'Hat on, mystery on', 'Is my hat on straight?', 'A mystery in every move', 'I never go out without my hat', 'Twilight is my favorite time of day', 'Purple skies, my favorite!'],
@@ -188,7 +188,7 @@
   function say(e, text, ms) {
     var old = e.el.querySelector('.hbub'); if (old) old.remove();
     var b = document.createElement('div'); b.className = 'hbub'; b.textContent = text; e.el.appendChild(b);
-    clearTimeout(e.bt); e.bt = setTimeout(function () { b.remove(); }, ms || 2200);
+    clearTimeout(e.bt); e.bt = setTimeout(function () { b.remove(); }, Math.max(ms || 0, 2800 + text.length * 60));   // longer lines stay on screen longer
   }
   function setS(e, s) { if (e.s !== s) { e.s = s; e.el.dataset.s = s; } }
 
@@ -238,11 +238,36 @@
   }
   document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
 
+  /* ---- one conversation for all gems on screen: one voice at a time, everybody gets a turn, nobody speaks twice in a row,
+     nobody repeats a line until all their lines have been used, and the pauses between lines vary ---- */
+  var talk = { wait: 3, clock: 0, last: null };
+  function nextLine(e) {
+    if (!e.bag || !e.bag.length) {
+      e.bag = e.hero.lines.slice().sort(function () { return Math.random() - .5; });
+      if (e.prevLine && e.bag[e.bag.length - 1] === e.prevLine) e.bag.unshift(e.bag.pop());   // never the same line twice across a reshuffle
+    }
+    return (e.prevLine = e.bag.pop());
+  }
+  function canTalk(e) { return !e.phys && !e.drag && !e.seated && !e.el.classList.contains('hidden') && (e.s === 'walk' || e.s === 'idle') && !e.el.querySelector('.hbub'); }
+  function dialogue(dt) {
+    if (CALM || won) return;
+    talk.clock += dt;
+    if (document.querySelector('.hero .hbub')) return;                  // one voice at a time: the pause starts when the bubble is gone
+    talk.wait -= dt; if (talk.wait > 0) return;
+    var c = ents.filter(canTalk); if (!c.length) { talk.wait = .8; return; }
+    if (c.length > 1) c = c.filter(function (e) { return e !== talk.last; });   // never the same gem twice in a row
+    c.sort(function (a, b) { return (a.spoke || 0) - (b.spoke || 0); });         // those who have been quiet the longest go first
+    var pool = c.slice(0, Math.max(1, Math.ceil(c.length / 2))), e = pool[Math.floor(Math.random() * pool.length)];
+    say(e, nextLine(e), 2400);
+    e.spoke = talk.clock; talk.last = e;
+    talk.wait = rnd(1.5, 5);                                         // a different, fairly short pause every time
+  }
   function loop(t) {
     var dt = Math.min(.05, (t - last) / 1000); last = t;
     if (!document.hidden && !hidden) {
       var W = vw(), H = vh();
       for (var i = 0; i < ents.length; i++) step(ents[i], dt, W, H);
+      dialogue(dt);
     }
     requestAnimationFrame(loop);
   }
@@ -267,14 +292,13 @@
         var lo = W * .15, hi = W * .85 - e.w;         // they stay out of the outer 15% of the screen on both sides
         if ((e.x < lo && e.dir < 0) || (e.x > hi && e.dir > 0)) {   // reached the edge zone: turn around, pause, then walk back (a gem that was thrown into the zone just walks out of it)
           e.dir = -e.dir; setS(e, 'idle'); e.t = rnd(.5, 1.4);
-          if (Math.random() < .35) say(e, pick(e.hero.lines), 2000);
         }
         if (e.t <= 0) { setS(e, 'idle'); e.t = rnd(1, 3); }
       } else if (e.t <= 0 && !CALM) {
-        setS(e, 'walk'); e.speed = rnd(32, 72); e.t = rnd(3, 7); if (Math.random() < .3) e.dir = -e.dir;
+        setS(e, 'walk'); e.speed = rnd(32, 72); e.t = rnd(3, 7);
+        var lo = W * .15, hi = W * .85 - e.w;                       // near an edge a gem simply walks away from it (no turning back and forth)
+        if (e.x < lo + 60) e.dir = 1; else if (e.x > hi - 60) e.dir = -1; else if (Math.random() < .3) e.dir = -e.dir;
       }
-      e.speak -= dt;
-      if (e.speak <= 0 && !CALM) { e.speak = rnd(9, 20); if (!e.el.querySelector('.hbub')) say(e, pick(e.hero.lines)); }
     }
     place(e);
   }
@@ -345,7 +369,7 @@
         hidden = false; ents.forEach(function (x) { x.el.classList.remove('hidden'); }); if (sw) paintSwitch();
       }
       var e = addHero(c.h, cx - 33, cy - 34);
-      e.phys = true; e.vy = 650; e.vx = rnd(-160, 160); setS(e, 'air'); say(e, pick(c.h.free), 2800);
+      e.phys = true; e.vy = 650; e.vx = rnd(-160, 160); setS(e, 'air'); say(e, pick(c.h.free), 2800); e.spoke = talk.clock; talk.last = e; talk.wait = Math.max(talk.wait, rnd(3, 5));
       cages.splice(cages.indexOf(c), 1);
       showSwitch();
     }, 260);
