@@ -3,12 +3,11 @@
  * Click a cage to free its hero; freed heroes walk along the bottom of the screen.
  * Red / green / yellow / blue = the four classic match-3 gem colors.
  * No persistence on purpose: reloading the page locks everybody up again.
- * prefers-reduced-motion ("calm" mode): cages and heroes still work, but nothing animates by itself -
- * heroes stand still and only move when the visitor drags / clicks them. ?fx=force turns calm mode off (for testing).
+ * The heroes walk for every visitor (the walking is the whole point of the page toy); they never move unless a cage was opened.
  */
 (function () {
   'use strict';
-  var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]fx=force/.test(location.search));
+  var CALM = false;   // (reduced-motion "calm" mode was dropped on purpose: heroes should always walk)
 
   var uid = 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
