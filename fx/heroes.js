@@ -264,7 +264,7 @@
       e.t -= dt;
       if (e.s === 'walk') {
         e.x += e.dir * e.speed * dt;
-        var lo = W * .1, hi = W * .9 - e.w;           // they stay out of the outer 10% of the screen on both sides
+        var lo = W * .15, hi = W * .85 - e.w;         // they stay out of the outer 15% of the screen on both sides
         if ((e.x < lo && e.dir < 0) || (e.x > hi && e.dir > 0)) {   // reached the edge zone: turn around, pause, then walk back (a gem that was thrown into the zone just walks out of it)
           e.dir = -e.dir; setS(e, 'idle'); e.t = rnd(.5, 1.4);
           if (Math.random() < .35) say(e, pick(e.hero.lines), 2000);
